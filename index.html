@@ -1,0 +1,559 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Smart Food Donation System</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+margin:0;
+padding:0;
+}
+
+header{
+background:#2E8B57;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:70%;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2E8B57;
+color:white;
+padding:12px;
+width:100%;
+border:none;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:green;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#e8ffe8;
+border-left:5px solid green;
+display:none;
+}
+
+footer{
+margin-top:40px;
+text-align:center;
+padding:20px;
+background:#222;
+color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌍 Smart Food Donation System</h1>
+<p>Reduce Food Waste • Feed People • Save Environment</p>
+</header>
+
+<div class="container">
+
+<h2>Donate Surplus Food</h2>
+
+<label>Food Type</label>
+<input type="text" id="food" placeholder="Example: Rice, Bread, Vegetables">
+
+<label>Quantity (Meals)</label>
+<input type="number" id="qty">
+
+<label>Location</label>
+<select id="location">
+<option>Mumbai</option>
+<option>Pune</option>
+<option>Nagpur</option>
+<option>Nashik</option>
+</select>
+
+<label>Expiry Time</label>
+<input type="time" id="time">
+
+<button onclick="donateFood()">Donate Food</button>
+
+<div class="result" id="output">
+
+<h2>Donation Successful ✅</h2>
+
+<p id="ngo"></p>
+
+<p id="volunteer"></p>
+
+<p id="impact"></p>
+
+<p><b>Thank you for supporting Sustainable Development Goals!</b></p>
+
+</div>
+
+</div>
+
+<footer>
+
+Supports SDG 2 • SDG 12 • SDG 13 • SDG 17
+
+</footer>
+
+<script>
+
+function donateFood(){
+
+var ngos=[
+"Robin Hood Army",
+"Feeding India",
+"Smile Foundation",
+"Akshaya Patra"
+];
+
+var volunteers=[
+"Rahul",
+"Priya",
+"Amit",
+"Neha"
+];
+
+var randomNGO=ngos[Math.floor(Math.random()*ngos.length)];
+
+var randomVolunteer=volunteers[Math.floor(Math.random()*volunteers.length)];
+
+var qty=document.getElementById("qty").value;
+
+if(qty=="")
+{
+alert("Please enter quantity.");
+return;
+}
+
+document.getElementById("ngo").innerHTML="<b>Nearest NGO:</b> "+randomNGO;
+
+document.getElementById("volunteer").innerHTML="<b>Volunteer Assigned:</b> "+randomVolunteer;
+
+document.getElementById("impact").innerHTML="<b>Estimated Meals Saved:</b> "+qty+
+"<br><b>CO₂ Reduction:</b> "+(qty*0.2).toFixed(1)+" kg";
+
+document.getElementById("output").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Food Donation System</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#eef5f9;
+}
+
+header{
+background:linear-gradient(90deg,#2E8B57,#4CAF50);
+color:white;
+padding:25px;
+text-align:center;
+}
+
+header h1{
+font-size:34px;
+}
+
+header p{
+margin-top:8px;
+}
+
+.sdg{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin:25px;
+}
+
+.card{
+width:150px;
+padding:15px;
+border-radius:10px;
+color:white;
+font-weight:bold;
+text-align:center;
+box-shadow:0 5px 10px rgba(0,0,0,.2);
+}
+
+.red{background:#D62828;}
+.yellow{background:#C28A00;}
+.green{background:#2E8B57;}
+.blue{background:#0B6E99;}
+
+.container{
+
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+margin-bottom:30px;
+}
+
+input,select{
+
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:6px;
+border:1px solid #ccc;
+
+}
+
+button{
+
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+margin-top:10px;
+
+}
+
+.donate{
+background:#2E8B57;
+color:white;
+width:100%;
+}
+
+.reset{
+background:#d9534f;
+color:white;
+width:100%;
+margin-top:8px;
+}
+
+.result{
+
+display:none;
+margin-top:20px;
+padding:20px;
+background:#ecfff1;
+border-left:8px solid green;
+border-radius:10px;
+
+}
+
+.dashboard{
+
+display:flex;
+justify-content:space-around;
+flex-wrap:wrap;
+margin:20px 0;
+
+}
+
+.box{
+
+background:#4CAF50;
+color:white;
+padding:20px;
+width:200px;
+margin:10px;
+border-radius:10px;
+text-align:center;
+font-size:18px;
+
+}
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+
+}
+
+table th{
+
+background:#2E8B57;
+color:white;
+padding:10px;
+
+}
+
+table td{
+
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+
+}
+
+footer{
+
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌍 Smart Food Donation System</h1>
+
+<p>Supporting SDG 2 • SDG 12 • SDG 13 • SDG 17</p>
+
+</header>
+
+<div class="sdg">
+
+<div class="card red">SDG 2<br>Zero Hunger</div>
+
+<div class="card yellow">SDG 12<br>Responsible Consumption</div>
+
+<div class="card green">SDG 13<br>Climate Action</div>
+
+<div class="card blue">SDG 17<br>Partnership</div>
+
+</div>
+
+<div class="container">
+
+<h2>🍱 Donate Surplus Food</h2>
+
+<input type="text" id="food" placeholder="Food Name">
+
+<input type="number" id="qty" placeholder="Meals Quantity">
+
+<select id="location">
+
+<option>Mumbai</option>
+<option>Pune</option>
+<option>Nagpur</option>
+<option>Nashik</option>
+<option>Kolhapur</option>
+
+</select>
+
+<input type="time" id="time">
+
+<button class="donate" onclick="donate()">Donate Food</button>
+
+<button class="reset" onclick="resetForm()">Reset</button>
+
+<div class="result" id="result">
+
+<h2>✅ Donation Successful</h2>
+
+<p id="date"></p>
+
+<p id="ngo"></p>
+
+<p id="volunteer"></p>
+
+<p id="meal"></p>
+
+<p id="co2"></p>
+
+<p id="water"></p>
+
+<h3 style="color:green;">🎉 Thank You for helping make the world better!</h3>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>📊 Live Dashboard</h2>
+
+<div class="dashboard">
+
+<div class="box">
+<h3 id="d1">0</h3>
+Donations
+</div>
+
+<div class="box">
+<h3 id="d2">0</h3>
+Meals Saved
+</div>
+
+<div class="box">
+<h3 id="d3">0 kg</h3>
+CO₂ Saved
+</div>
+
+</div>
+
+</div>
+
+<div class="container">
+
+<h2>📜 Donation History</h2>
+
+<table>
+
+<tr>
+
+<th>Date</th>
+<th>Food</th>
+<th>Meals</th>
+<th>Location</th>
+
+</tr>
+
+<tbody id="history">
+
+</tbody>
+
+</table>
+
+</div>
+
+<footer>
+
+Created for UN Sustainable Development Goals 🌍
+
+</footer>
+
+<script>
+
+let donations=Number(localStorage.getItem("donations"))||0;
+let meals=Number(localStorage.getItem("meals"))||0;
+let carbon=Number(localStorage.getItem("carbon"))||0;
+
+updateDashboard();
+
+function donate(){
+
+let food=document.getElementById("food").value;
+let qty=Number(document.getElementById("qty").value);
+let location=document.getElementById("location").value;
+
+if(food==""||qty<=0){
+
+alert("Please fill all fields");
+return;
+
+}
+
+let ngos=["Feeding India","Robin Hood Army","Akshaya Patra","Smile Foundation"];
+
+let volunteers=["Rahul","Priya","Neha","Amit","Karan","Sneha"];
+
+let ngo=ngos[Math.floor(Math.random()*ngos.length)];
+
+let volunteer=volunteers[Math.floor(Math.random()*volunteers.length)];
+
+let now=new Date();
+
+let co2=(qty*0.2).toFixed(1);
+
+let water=(qty*12).toFixed(0);
+
+document.getElementById("date").innerHTML="<b>Date:</b> "+now.toLocaleString();
+
+document.getElementById("ngo").innerHTML="<b>NGO Assigned:</b> "+ngo;
+
+document.getElementById("volunteer").innerHTML="<b>Volunteer:</b> "+volunteer;
+
+document.getElementById("meal").innerHTML="<b>Meals Saved:</b> "+qty;
+
+document.getElementById("co2").innerHTML="<b>CO₂ Reduction:</b> "+co2+" kg";
+
+document.getElementById("water").innerHTML="<b>Water Saved:</b> "+water+" Litres";
+
+document.getElementById("result").style.display="block";
+
+donations++;
+
+meals+=qty;
+
+carbon+=parseFloat(co2);
+
+localStorage.setItem("donations",donations);
+
+localStorage.setItem("meals",meals);
+
+localStorage.setItem("carbon",carbon);
+
+updateDashboard();
+
+let row="<tr><td>"+now.toLocaleDateString()+"</td><td>"+food+"</td><td>"+qty+"</td><td>"+location+"</td></tr>";
+
+document.getElementById("history").innerHTML+=row;
+
+}
+
+function updateDashboard(){
+
+document.getElementById("d1").innerHTML=donations;
+
+document.getElementById("d2").innerHTML=meals;
+
+document.getElementById("d3").innerHTML=carbon.toFixed(1)+" kg";
+
+}
+
+function resetForm(){
+
+document.getElementById("food").value="";
+document.getElementById("qty").value="";
+document.getElementById("time").value="";
+document.getElementById("result").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
